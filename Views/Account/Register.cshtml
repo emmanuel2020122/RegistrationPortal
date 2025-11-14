@@ -1,0 +1,60 @@
+﻿@using RegistrationPortal.ViewModel;
+@model RegisterViewModel;
+@{
+	ViewData["Title"] = "Register";
+	Layout = "~/Views/Shared/_AccountLayout.cshtml";
+}
+
+<div class="account-container">
+	<div class="account-box">
+		<h2 class="mb-4 text-center" style="font-family: 'Poppins', 'Segoe UI', sans-serif; letter-spacing: 0.3px;">
+			<img src="~/images/AccessLogo.png" alt="Logo"
+				 style="width: 60px; height: 60px; object-fit: contain; margin-bottom: 10px;" />
+		</h2>
+		<form asp-action="Register" method="post">
+			<div asp-validation-summary="ModelOnly" class="text-danger"></div>
+			<div class="md-3">
+				<label asp-for="Name" class="form-label"></label>
+				<input asp-for="Name" class="form-control" />
+				<span asp-validation-for="Name" class="text-danger"> </span>
+			</div>
+			<div class="md-3">
+				<label asp-for="Email" class="form-label"></label>
+				<input asp-for="Email" class="form-control" />
+				<span asp-validation-for="Email" class="text-danger"> </span>
+			</div>
+		
+			<div class="md-3">
+				<label asp-for="Password" class="form-label"></label>
+				<input asp-for="Password" class="form-control" />
+				<span asp-validation-for="Password" class="text-danger"> </span>
+
+			</div>
+			<div class="md-3">
+				<label asp-for="ConfirmPassword" class="form-label"></label>
+				<input asp-for="ConfirmPassword" class="form-control" />
+				<span asp-validation-for="ConfirmPassword" class="text-danger"> </span>
+
+			</div>
+
+
+
+			<input type="submit" value="Register" class="btn btn-success  w-100 p-2 mt-3" style="background-color:#ff8200"/>
+			<p class="text-center mt-2">
+				Already have an account?<a asp-controller="Account" asp-action="Login" class="text-decoration-none">Login</a>
+			</p>
+			<div class="text-center">
+				<a asp-controller="Home" asp-action="Index" class="text-decoration-none mt-3">Back</a>
+
+			</div>
+		</form>
+	</div>
+
+</div>
+
+@section Scripts {
+
+	@{
+		await Html.RenderPartialAsync("_ValidationScriptsPartial.cshtml");
+	}
+}
